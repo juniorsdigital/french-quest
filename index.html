@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>French Quest — Apprends le français pour le Québec</title>
+  <meta name="description" content="Learn French to Quebec immigration standards (NCLC 7+ / B2). Flashcards, grammar, speaking practice, and quizzes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+</head>
+<body>
+  <!-- Skip link -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- App Shell -->
+  <div class="app-shell" id="app-shell">
+    <!-- Sidebar Nav -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <a href="#" class="logo-link" onclick="FQ.navigate('dashboard'); return false;" aria-label="French Quest Home">
+          <!-- SVG Logo -->
+          <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="var(--color-primary)"/>
+            <text x="16" y="22" font-family="'Instrument Serif', Georgia, serif" font-size="18" font-weight="400" fill="white" text-anchor="middle">fq</text>
+          </svg>
+          <span class="logo-text">French Quest</span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" aria-label="Close menu" style="display:none">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Level badge -->
+      <div class="level-badge-wrap">
+        <div class="level-badge" id="nav-level-badge">
+          <span class="level-badge__label" id="nav-level-text">A1</span>
+          <span class="level-badge__desc">→ NCLC 7 goal</span>
+        </div>
+      </div>
+
+      <nav aria-label="App sections">
+        <ul role="list" class="nav-list">
+          <li><button class="nav-item active" data-nav="dashboard" onclick="FQ.navigate('dashboard')">
+            <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </button></li>
+          <li><button class="nav-item" data-nav="flashcards" onclick="FQ.navigate('flashcards')">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            <span>Flashcards</span>
+          </button></li>
+          <li><button class="nav-item" data-nav="grammar" onclick="FQ.navigate('grammar')">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            <span>Grammar</span>
+          </button></li>
+          <li><button class="nav-item" data-nav="speaking" onclick="FQ.navigate('speaking')">
+            <i data-lucide="mic" aria-hidden="true"></i>
+            <span>Speaking</span>
+          </button></li>
+          <li><button class="nav-item" data-nav="phrases" onclick="FQ.navigate('phrases')">
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            <span>Phrases</span>
+          </button></li>
+          <li><button class="nav-item" data-nav="quiz" onclick="FQ.navigate('quiz')">
+            <i data-lucide="zap" aria-hidden="true"></i>
+            <span>Quiz</span>
+          </button></li>
+          <li><button class="nav-item" data-nav="progress" onclick="FQ.navigate('progress')">
+            <i data-lucide="bar-chart-2" aria-hidden="true"></i>
+            <span>Progress</span>
+          </button></li>
+          <li><button class="nav-item" data-nav="about" onclick="FQ.navigate('about')">
+            <i data-lucide="info" aria-hidden="true"></i>
+            <span>Quebec Guide</span>
+          </button></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+          <i data-lucide="moon" aria-hidden="true"></i>
+          <span>Dark mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- Main content area -->
+    <div class="main-area">
+      <!-- Top bar (mobile) -->
+      <header class="topbar" aria-label="Top bar">
+        <button class="topbar-menu" id="menu-toggle" aria-label="Open menu" onclick="openSidebar()">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+        <span class="topbar-title" id="topbar-title">Dashboard</span>
+        <div class="topbar-actions">
+          <button class="theme-toggle-mobile" data-theme-toggle aria-label="Toggle dark mode">
+            <i data-lucide="moon" id="theme-icon-mobile" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page views -->
+      <main id="main-content" class="pages-container">
+        <!-- Dashboard -->
+        <section class="page active" id="page-dashboard" aria-labelledby="dash-title">
+          <div class="page-inner">
+            <div class="page-header">
+              <h1 id="dash-title">Bonjour! 👋</h1>
+              <p class="page-subtitle" id="dash-greeting">Continue your journey to NCLC 7 (B2)</p>
+            </div>
+
+            <!-- Goal banner -->
+            <div class="goal-banner">
+              <div class="goal-banner__content">
+                <div class="goal-banner__icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <div>
+                  <strong>Quebec PSTQ Target:</strong> NCLC 7 oral (B2) + NCLC 5 written<br>
+                  <small>Skilled workers (FÉER 0-2) need NCLC 7 oral & 5 written. Best scores reach NCLC 9-12 for Arrima ranking.</small>
+                </div>
+              </div>
+              <a href="#" class="btn btn-sm btn-outline" onclick="FQ.navigate('about'); return false;">Learn more</a>
+            </div>
+
+            <!-- KPI row -->
+            <div class="kpi-grid" id="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-card__value" id="kpi-cards-seen">0</div>
+                <div class="kpi-card__label">Cards seen</div>
+              </div>
+              <div class="kpi-card kpi-card--success">
+                <div class="kpi-card__value" id="kpi-cards-mastered">0</div>
+                <div class="kpi-card__label">Mastered</div>
+              </div>
+              <div class="kpi-card kpi-card--warning">
+                <div class="kpi-card__value" id="kpi-quiz-accuracy">—</div>
+                <div class="kpi-card__label">Quiz accuracy</div>
+              </div>
+              <div class="kpi-card kpi-card--primary">
+                <div class="kpi-card__value" id="kpi-streak">0</div>
+                <div class="kpi-card__label">Best streak</div>
+              </div>
+            </div>
+
+            <!-- Quick actions -->
+            <h2 class="section-heading">Quick Start</h2>
+            <div class="quick-actions">
+              <button class="quick-action-card" onclick="FQ.navigate('flashcards')">
+                <div class="quick-action-card__icon" style="color:var(--color-primary)">
+                  <i data-lucide="layers" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <strong>Flashcards</strong>
+                  <p>Vocabulary with spaced repetition</p>
+                </div>
+              </button>
+              <button class="quick-action-card" onclick="FQ.navigate('speaking')">
+                <div class="quick-action-card__icon" style="color:var(--color-gold)">
+                  <i data-lucide="mic" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <strong>Speaking Practice</strong>
+                  <p>Speak French and get instant feedback</p>
+                </div>
+              </button>
+              <button class="quick-action-card" onclick="FQ.navigate('grammar')">
+                <div class="quick-action-card__icon" style="color:var(--color-blue)">
+                  <i data-lucide="book-open" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <strong>Grammar Lessons</strong>
+                  <p>7 lessons from A1 to B2</p>
+                </div>
+              </button>
+              <button class="quick-action-card" onclick="FQ.navigate('quiz')">
+                <div class="quick-action-card__icon" style="color:var(--color-purple)">
+                  <i data-lucide="zap" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <strong>Quick Quiz</strong>
+                  <p>Test your knowledge</p>
+                </div>
+              </button>
+            </div>
+
+            <!-- Level progress -->
+            <h2 class="section-heading">Your Level</h2>
+            <div class="level-selector" id="level-selector"></div>
+          </div>
+        </section>
+
+        <!-- Flashcards -->
+        <section class="page" id="page-flashcards" aria-labelledby="fc-title">
+          <div class="page-inner">
+            <div class="page-header">
+              <h1 id="fc-title">Flashcards</h1>
+              <p class="page-subtitle">Vocabulary with spaced repetition (SM-2)</p>
+            </div>
+            <div id="flashcard-content"></div>
+          </div>
+        </section>
+
+        <!-- Grammar -->
+        <section class="page" id="page-grammar" aria-labelledby="gr-title">
+          <div class="page-inner">
+            <div class="page-header">
+              <h1 id="gr-title">Grammar Lessons</h1>
+              <p class="page-subtitle">From beginner to Quebec immigration level</p>
+            </div>
+            <div id="grammar-content"></div>
+          </div>
+        </section>
+
+        <!-- Speaking -->
+        <section class="page" id="page-speaking" aria-labelledby="sp-title">
+          <div class="page-inner">
+            <div class="page-header">
+              <h1 id="sp-title">Speaking Practice</h1>
+              <p class="page-subtitle">Speak French aloud — your browser scores your pronunciation</p>
+            </div>
+            <div id="speaking-content"></div>
+          </div>
+        </section>
+
+        <!-- Phrases -->
+        <section class="page" id="page-phrases" aria-labelledby="ph-title">
+          <div class="page-inner">
+            <div class="page-header">
+              <h1 id="ph-title">Common Phrases</h1>
+              <p class="page-subtitle">Essential phrases for daily life and immigration interviews</p>
+            </div>
+            <div id="phrases-content"></div>
+          </div>
+        </section>
+
+        <!-- Quiz -->
+        <section class="page" id="page-quiz" aria-labelledby="qz-title">
+          <div class="page-inner">
+            <div class="page-header">
+              <h1 id="qz-title">Quiz</h1>
+              <p class="page-subtitle">Test your grammar, vocabulary, and comprehension</p>
+            </div>
+            <div id="quiz-content"></div>
+          </div>
+        </section>
+
+        <!-- Progress -->
+        <section class="page" id="page-progress" aria-labelledby="pr-title">
+          <div class="page-inner">
+            <div class="page-header">
+              <h1 id="pr-title">Your Progress</h1>
+              <p class="page-subtitle">Track your path to NCLC 7+</p>
+            </div>
+            <div id="progress-content"></div>
+          </div>
+        </section>
+
+        <!-- About / Quebec Guide -->
+        <section class="page" id="page-about" aria-labelledby="ab-title">
+          <div class="page-inner">
+            <div class="page-header">
+              <h1 id="ab-title">Quebec Immigration Guide</h1>
+              <p class="page-subtitle">Understanding French requirements for the PSTQ program</p>
+            </div>
+            <div id="about-content"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast container (injected by app.js) -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Data files -->
+  <script src="js/data/vocabulary.js"></script>
+  <script src="js/data/grammar.js"></script>
+  <script src="js/data/phrases.js"></script>
+  <script src="js/data/exercises.js"></script>
+  <!-- Core modules -->
+  <script src="js/srs.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+  <!-- Feature modules -->
+  <script src="js/ui-dashboard.js"></script>
+  <script src="js/ui-flashcards.js"></script>
+  <script src="js/ui-grammar.js"></script>
+  <script src="js/ui-speaking.js"></script>
+  <script src="js/ui-phrases.js"></script>
+  <script src="js/ui-quiz.js"></script>
+  <script src="js/ui-progress.js"></script>
+  <script src="js/ui-about.js"></script>
+  <!-- Boot -->
+  <script src="js/boot.js"></script>
+</body>
+</html>
